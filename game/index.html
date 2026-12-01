@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Stones in 3D — David vs Goliath</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="bars" class="panel">
+    <div class="bar-row">
+      <span class="bar-icon heart">&#10084;</span><span class="bar-label">HEALTH</span>
+      <div class="bar-track"><div id="barHealth" class="bar-fill health"></div></div>
+      <span id="numHealth" class="bar-num">100</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-icon food">&#127829;</span><span class="bar-label">HUNGER</span>
+      <div class="bar-track"><div id="barHunger" class="bar-fill hunger"></div></div>
+      <span id="numHunger" class="bar-num">100</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-icon warm">&#128293;</span><span class="bar-label">WARMTH</span>
+      <div class="bar-track"><div id="barWarmth" class="bar-fill warmth"></div></div>
+      <span id="numWarmth" class="bar-num">100</span>
+    </div>
+  </div>
+
+  <div id="topCenter">
+    <div id="phaseBanner">DAY 1 — MORNING</div>
+    <div id="objective">Gather 2 Wood + 1 Vine</div>
+  </div>
+
+  <div id="scoreBox" class="panel">
+    <div id="scoreLine">SCORE <span id="score">0</span></div>
+    <div id="chainLine"></div>
+    <div id="giantLine">GOLIATH</div>
+    <div class="bar-track giant-track"><div id="barGiant" class="bar-fill giant"></div></div>
+    <div id="giantPhase">on the ridge</div>
+  </div>
+
+  <div id="inventory"></div>
+
+  <div id="craftPanel" class="panel">
+    <div class="craft-head">CRAFT</div>
+    <div id="craftRows"></div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="gatherRing"><div id="gatherRingFill"></div></div>
+  <div id="dmgLayer"></div>
+  <div id="vignette"></div>
+
+  <div id="controlsBar">
+    WASD move &nbsp;·&nbsp; Drag: camera &nbsp;·&nbsp; Wheel: zoom &nbsp;·&nbsp; SPACE gather &nbsp;·&nbsp; CLICK throw &nbsp;·&nbsp; 1–6 craft &nbsp;·&nbsp; Q eat &nbsp;·&nbsp; F fire &nbsp;·&nbsp; P pause &nbsp;·&nbsp; M mute
+  </div>
+
+  <button id="muteBtn" type="button">SOUND ON</button>
+
+  <div id="coverTitle">
+    <div id="coverMain">FIVE STONES IN 3D</div>
+    <div id="coverSub">David vs Goliath — survive three nights, fell the giant</div>
+  </div>
+
+  <div id="dawnBanner">
+    <div id="dawnMain">THE GIANT HAS FALLEN</div>
+    <div id="dawnSub"></div>
+  </div>
+
+  <div id="titleScreen">
+    <div id="titleMain">FIVE STONES IN 3D</div>
+    <div id="titleSub">David vs Goliath</div>
+    <div id="titlePitch">A shepherd boy. Five smooth stones. Three nights against a giant.<br>Gather by day, craft before dark, and aim for the brow.</div>
+    <div id="titlePlay">Press ENTER or Click to Play</div>
+    <div id="titleControls">
+      <div><b>WASD / Arrows</b> — move</div>
+      <div><b>Drag mouse + Wheel</b> — camera</div>
+      <div><b>SPACE</b> — gather &nbsp;·&nbsp; <b>CLICK</b> — throw stone</div>
+      <div><b>1–6</b> — craft &nbsp;·&nbsp; <b>Q</b> — eat meal &nbsp;·&nbsp; <b>F</b> — feed campfire</div>
+      <div><b>P / Esc</b> — pause &nbsp;·&nbsp; <b>R</b> — restart</div>
+    </div>
+  </div>
+
+  <div id="endPanel">
+    <div id="endTitle">DAWN BREAKS</div>
+    <div id="endText"></div>
+    <div id="endScore"></div>
+    <div id="endHint">Press R to play again</div>
+  </div>
+
+  <div id="pausePanel">
+    <div id="pauseTitle">PAUSED</div>
+    <div id="pauseHint">Press P to continue</div>
+  </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
